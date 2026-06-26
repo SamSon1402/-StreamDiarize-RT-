@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "streamdiarize-rt"
+version = "0.1.0"
+description = "Low-latency streaming multi-talker speaker diarization with DER and latency evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sameer M" }]
+keywords = ["asr", "diarization", "streaming", "speaker", "der", "real-time"]
+dependencies = ["numpy>=1.24", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+neural = ["torch>=2.1"]
+whisper = ["faster-whisper>=1.0"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+streamdiarize = "streamdiarize.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

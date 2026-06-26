@@ -1,0 +1,14 @@
+name: deposition-rt
+scenario: deposition
+seed: 1337
+audio:
+  frame_ms: 20
+  embed_dim: 16
+  speech_noise: 0.15
+  silence_noise: 0.05
+stream:
+  chunk_ms: 200
+  embed_window_ms: 240
+  vad_threshold: 0.6
+  cluster_threshold: 0.5
+  latency_budget_ms: 300
